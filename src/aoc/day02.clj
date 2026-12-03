@@ -12,13 +12,8 @@
 
 (defn part-1
   [robot-program]
-  (reduce (fn [{:keys [current total]} next-stop]
-            (let [distance (get-distance current next-stop)]
-              {:current next-stop
-               :total (+ total distance)}))
-          {:current "r"
-           :total 0}
-          robot-program))
+  (let [stops (cons "r" robot-program)]
+    (reduce + (map get-distance stops (rest stops)))))
 
 (defn part-2
   [robot-program]
